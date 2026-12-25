@@ -8,9 +8,9 @@ build must be offered with (LGPL). This branch only holds the built files.
 |---|---|---|---|
 | FreeCADCmd.wasm | 33.4 MB | 11.6 MB | 8.3 MB |
 | FreeCADCmd.js | 0.2 MB | <0.1 MB | <0.1 MB |
-| freecad.data (+ .data.js) | 2.3 MB | 0.4 MB | 0.3 MB |
+| freecad.data (+ .data.js) | 3.5 MB | 0.6 MB | 0.4 MB |
 | python.data (+ .data.js) | 8.2 MB | 1.8 MB | 1.3 MB |
-| total | 44.1 MB | 13.8 MB | 9.9 MB |
+| total | 45.3 MB | 14.1 MB | 10.1 MB |
 
 The port it comes from loads FreeCAD.wasm 196 MB raw (~79 MB gzip) and ~96 MB compressed in all.
 
