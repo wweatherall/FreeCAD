@@ -61,6 +61,9 @@ bool ReadNames(const Handle(XSControl_WorkSession) & WS);
 
 int Part::ImportStepParts(App::Document* pcDoc, const char* Name)
 {
+#ifdef FC_WASM_SLIM
+    throw Base::NotImplementedError("STEP/IGES are not in this slim WebAssembly build");
+#else
     // Use this to force to link against TKSTEPBase, TKSTEPAttr and TKStep209
     // in order to make RUNPATH working on Linux
     StepElement_AnalysisItemWithinRepresentation stepElement;
@@ -192,6 +195,7 @@ int Part::ImportStepParts(App::Document* pcDoc, const char* Name)
     }
 
     return 0;
+#endif
 }
 
 

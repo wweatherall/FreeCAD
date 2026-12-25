@@ -583,8 +583,10 @@ PyMOD_INIT_FUNC(Part)
     Part::Geom2dTrimmedCurve      ::init();
 
 
+#ifndef FC_WASM_SLIM
     IGESControl_Controller::Init();
     STEPControl_Controller::Init();
+#endif
 
     OCAF::ImportExportSettings::initialize();
     Part::MeasureClient::initialize();

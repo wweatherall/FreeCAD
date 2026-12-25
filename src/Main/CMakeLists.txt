@@ -182,7 +182,6 @@ if(EMSCRIPTEN)
         # Native wasm exceptions => no -sDISABLE_EXCEPTION_CATCHING; the whole
         # module is compiled with -fwasm-exceptions -sWASM_LEGACY_EXCEPTIONS=0.
         "-fwasm-exceptions"
-        "-sWASM_LEGACY_EXCEPTIONS=0"
         # FS/callMain/ENV/ccall/cwrap for our JS API + CPython glue; the rest
         # (UTF16ToString,stringToUTF16,JSEvents,specialHTMLTargets) are what the
         # Qt wasm platform plugin needs — see Qt6WasmMacros.cmake. A single
@@ -198,6 +197,9 @@ if(EMSCRIPTEN)
         "-sMODULARIZE=1"
         "-sEXPORT_NAME=createFreeCAD"
     )
+    if(NOT FREECAD_WASM_SLIM)
+        list(APPEND FREECAD_WASM_COMMON_LINK_OPTIONS "-sWASM_LEGACY_EXCEPTIONS=0")
+    endif()
     option(FREECAD_WASM_NODERAWFS
         "Link executables against NODERAWFS (direct host FS) for node-based testing" OFF)
 endif()

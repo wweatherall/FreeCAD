@@ -750,6 +750,9 @@ for (ex.Init(this->_Shape, TopAbs_FACE); ex.More(); ex.Next())
 */
 void TopoShape::importIges(const char* FileName)
 {
+#ifdef FC_WASM_SLIM
+    throw Base::NotImplementedError("STEP/IGES are not in this slim WebAssembly build");
+#else
     try {
         // read iges file
         IGESControl_Controller::Init();
@@ -770,10 +773,14 @@ void TopoShape::importIges(const char* FileName)
     catch (Standard_Failure& e) {
         throw Base::CADKernelError(e.GetMessageString());
     }
+#endif
 }
 
 void TopoShape::importStep(const char* FileName)
 {
+#ifdef FC_WASM_SLIM
+    throw Base::NotImplementedError("STEP/IGES are not in this slim WebAssembly build");
+#else
     try {
         STEPControl_Reader aReader;
         if (aReader.ReadFile(encodeFilename(FileName).c_str()) != IFSelect_RetDone) {
@@ -788,6 +795,7 @@ void TopoShape::importStep(const char* FileName)
     catch (Standard_Failure& e) {
         throw Base::CADKernelError(e.GetMessageString());
     }
+#endif
 }
 
 void TopoShape::importBrep(const char* FileName)
@@ -872,6 +880,9 @@ void TopoShape::write(const char* FileName) const
 
 void TopoShape::exportIges(const char* filename) const
 {
+#ifdef FC_WASM_SLIM
+    throw Base::NotImplementedError("STEP/IGES are not in this slim WebAssembly build");
+#else
     try {
         // write iges file
         IGESControl_Controller::Init();
@@ -890,10 +901,14 @@ void TopoShape::exportIges(const char* filename) const
     catch (Standard_Failure& e) {
         throw Base::CADKernelError(e.GetMessageString());
     }
+#endif
 }
 
 void TopoShape::exportStep(const char* filename) const
 {
+#ifdef FC_WASM_SLIM
+    throw Base::NotImplementedError("STEP/IGES are not in this slim WebAssembly build");
+#else
     try {
         // Fixes issue #6282
         // Do not write out any assembly information when using the simplified STEP export
@@ -924,6 +939,7 @@ void TopoShape::exportStep(const char* filename) const
     catch (Standard_Failure& e) {
         throw Base::CADKernelError(e.GetMessageString());
     }
+#endif
 }
 
 void TopoShape::exportBrep(const char* filename) const

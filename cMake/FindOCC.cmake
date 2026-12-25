@@ -119,7 +119,8 @@ if (OCC_FOUND)
             TKHLR
             TKFeat
     )
-    if (OCC_VERSION_STRING VERSION_GREATER_EQUAL 7.9.0)
+    if (OCC_VERSION_STRING VERSION_GREATER_EQUAL 7.9.0 AND NOT EMSCRIPTEN)
+        # OCCT forces BUILD_MODULE_DETools (TKExpress) off under Emscripten; FreeCAD uses no Express code.
         list(APPEND OCC_LIBRARIES TKExpress)
     endif ()
 

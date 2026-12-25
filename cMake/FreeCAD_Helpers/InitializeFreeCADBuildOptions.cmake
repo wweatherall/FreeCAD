@@ -219,6 +219,12 @@ macro(InitializeFreeCADBuildOptions)
     # FREECAD_WASM_SMESH=ON opts into building SMESH + a VTK data-model subset for wasm
     # (real FEM/Mesh geometry); default OFF keeps the SMESH-free stub path (Stage 1).
     option(FREECAD_WASM_SMESH "Build SMESH + VTK subset under Emscripten (real mesh geometry)" OFF)
+    # FREECAD_WASM_SLIM=ON: headless, play-only build (Napkin preview): no translations, legacy wasm-EH, no JSPI,
+    # and Part leaves out STEP/IGES (FC_WASM_SLIM), so OCCT's DataExchange code stays unlinked.
+    option(FREECAD_WASM_SLIM "Slim headless wasm build: no translations, legacy wasm exceptions, no STEP/IGES" OFF)
+    if(FREECAD_WASM_SLIM)
+        add_compile_definitions(FC_WASM_SLIM)
+    endif()
     if((BUILD_FEM OR BUILD_MESH_PART) AND (NOT EMSCRIPTEN OR FREECAD_WASM_SMESH))
         set(FREECAD_USE_SMESH ON)
         if(FREECAD_USE_EXTERNAL_SMESH)

@@ -53,6 +53,9 @@ using namespace Part;
 
 int Part::ImportIgesParts(App::Document* pcDoc, const char* FileName)
 {
+#ifdef FC_WASM_SLIM
+    throw Base::NotImplementedError("STEP/IGES are not in this slim WebAssembly build");
+#else
     FC_WARN("Importing IGES via 'Part' is deprecated. Use 'ImportGui' instead.");
     try {
         Base::FileInfo fi(FileName);
@@ -116,4 +119,5 @@ int Part::ImportIgesParts(App::Document* pcDoc, const char* FileName)
     }
 
     return 0;
+#endif
 }

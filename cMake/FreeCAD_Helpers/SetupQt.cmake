@@ -1,7 +1,7 @@
 # -------------------------------- Qt --------------------------------
 
 set(FREECAD_QT_COMPONENTS Core Concurrent Network Xml)
-if(EMSCRIPTEN)
+if(EMSCRIPTEN AND NOT FREECAD_WASM_SLIM)
     # LinguistTools (host lrelease via QT_HOST_PATH) is needed even for the
     # console build's qt_add_translation calls.
     list(APPEND FREECAD_QT_COMPONENTS LinguistTools)
@@ -106,6 +106,11 @@ configure_file(${CMAKE_SOURCE_DIR}/src/QtCore.h.cmake ${CMAKE_BINARY_DIR}/src/Qt
 configure_file(${CMAKE_SOURCE_DIR}/src/QtWidgets.h.cmake ${CMAKE_BINARY_DIR}/src/QtWidgets.h)
 
 function(qt_find_and_add_translation _qm_files _tr_dir _qm_dir)
+    if(FREECAD_WASM_SLIM)
+        # Slim wasm build ships no translations (and needs no host lrelease).
+        set("${_qm_files}" "" PARENT_SCOPE)
+        return()
+    endif()
     file(GLOB _ts_files ${_tr_dir})
     set_source_files_properties(${_ts_files} PROPERTIES OUTPUT_LOCATION ${_qm_dir})
     qt_add_translation("${_qm_files}" ${_ts_files} OPTIONS -silent)
