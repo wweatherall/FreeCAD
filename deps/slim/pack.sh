@@ -26,6 +26,10 @@ L=$TC/python-wasm/lib/python3.14; mkdir -p "$ST/py/lib"; cp -r "$L" "$ST/py/lib/
 ( cd "$ST/py/lib/python3.14" && rm -rf test idlelib tkinter turtledemo turtle.py ensurepip lib2to3 pydoc_data venv \
   sqlite3 curses dbm unittest/test ctypes/test distutils __phello__ _pyrepl wsgiref xmlrpc multiprocessing \
   asyncio concurrent email/test site-packages pydoc.py doctest.py && find . -name '__pycache__' -prune -exec rm -rf {} + )
+# Safari's baseline wasm compiler (BBQ) breaks Python's compile() on a type annotation inside a module-level `if`;
+# the stdlib's only one is `_theme: Theme` under `if False:` in _colorize.py (never runs). Make it a comment.
+sed -i 's/^    _theme: Theme$/    # _theme: Theme  (commented out: Safari BBQ wasm bug)/' "$ST/py/lib/python3.14/_colorize.py"
+grep -q "^    # _theme: Theme" "$ST/py/lib/python3.14/_colorize.py" || { echo "_colorize.py patch did not apply" >&2; exit 1; }
 python3 "$FP" "$OUT/python.data" --preload "$ST/py/lib@/lib" --js-output="$OUT/python.data.js" 2>/dev/null
 rm -rf "$ST"
 # Sizes.

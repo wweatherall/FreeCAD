@@ -26,6 +26,8 @@ Dependencies are all built from source here (the port's own prefixes aren't publ
 Notes:
 - OCC_CONVERT_SIGNALS is off for wasm: its setjmp inside try blocks makes clang emit invalid br_tables with wasm
   setjmp + legacy wasm exceptions (ShapeUpgrade_ShapeDivide fails validation even at -O0).
+- Safari: its baseline wasm compiler (BBQ) breaks Python's `compile()` on a type annotation inside a module-level
+  `if`. pack.sh comments out the stdlib's only one, `_theme: Theme` in `_colorize.py` (it never runs).
 - FreeType must be emscripten's `freetype-legacysjlj` port (wasm setjmp), or the link fails on emscripten_longjmp.
 - Python3_EXECUTABLE is CPython's own native build-python (FreeCAD's FindPython wants the same version as the
   wasm libpython).
