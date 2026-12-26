@@ -2867,7 +2867,7 @@ COLORIZE = True
 # types
 if False:
     from typing import IO, Self, ClassVar
-    _theme: Theme
+    # _theme: Theme  (commented out: Safari BBQ wasm bug)
 
 
 class ANSIColors:

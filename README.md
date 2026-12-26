@@ -1,6 +1,6 @@
 # Slim FreeCAD for Napkin's web preview (built files)
 
-Built from branch `claude/project-thread-u9h6tt` of this repo (commit 7b1024f98d), `deps/slim/`. That branch has the
+Built from branch `claude/project-thread-u9h6tt` of this repo (commit ccb65efd6e), `deps/slim/`. That branch has the
 source, the build scripts and the full notes (`deps/slim/README.md`), which are the corresponding source this
 build must be offered with (LGPL). This branch only holds the built files.
 
@@ -33,3 +33,6 @@ as `{path, bytes}` before the reply that names them. Details: `deps/slim/README.
 
 Known Napkin-side fix: guard `findObjects("TechDraw::DrawPage")` in `export.py` and `session.py` (TechDraw isn't
 built); with that, the door replays 51/51 through worker.js.
+
+Safari: python.data has `_theme: Theme` in `_colorize.py` commented out (Safari's BBQ wasm compiler breaks
+Python's compile() on a type annotation inside a module-level `if`).
